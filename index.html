@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CraftNest - Minecraft Server Hosting</title>
+<meta name="description" content="Minecraft server hosting for Java.">
+<style>
+:root{--bg:#10161c;--panel:#1a232c;--line:#2c3945;--text:#eef3f7;--muted:#9fb0bf;--grass:#6cc04a;--grass-d:#3f8a2a;--dirt:#8a5a36}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2,h3,.logo,.btn{font-family:ui-monospace,Consolas,Menlo,monospace}
+header{border-bottom:1px solid var(--line)}
+nav{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 0;flex-wrap:wrap}
+.logo{font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:10px}
+.cube{width:22px;height:22px;background:linear-gradient(var(--grass) 35%,var(--dirt) 35%)}
+nav ul{display:flex;gap:18px;list-style:none;flex-wrap:wrap}
+a{color:var(--muted);text-decoration:none}a:hover{color:var(--text)}
+.btn{display:inline-block;background:var(--grass);color:#0c1a07;border:0;border-bottom:4px solid var(--grass-d);padding:11px 20px;font-weight:700;font-size:1rem;cursor:pointer}
+.btn:hover{filter:brightness(1.1)}
+.btn:active{border-bottom-width:2px;transform:translateY(2px)}
+:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.hero.wrap{padding-top:80px;padding-bottom:60px;text-align:center}
+h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.15;margin-bottom:18px}
+h1 span{color:var(--grass)}
+.hero p{color:var(--muted);max-width:560px;margin:0 auto 28px}
+.ground{height:36px;background:linear-gradient(var(--grass) 0 10px,var(--dirt) 10px)}
+section.wrap{padding-top:60px;padding-bottom:60px}
+h2{font-size:1.7rem;margin-bottom:24px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);padding:24px}
+.card h3{margin-bottom:8px}
+.card p,.card li{color:var(--muted)}
+.plan{display:flex;flex-direction:column;gap:14px}
+.plan ul{list-style:none;flex:1}
+.ram{font-size:2rem;font-weight:800;color:var(--grass)}
+details{background:var(--panel);border:1px solid var(--line);padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin-top:8px}
+footer{border-top:1px solid var(--line);padding:28px 0;text-align:center;color:var(--muted);font-size:.9rem}
+dialog{margin:auto;background:var(--panel);color:var(--text);border:3px solid var(--grass);padding:36px 28px;width:min(420px,calc(100% - 32px));text-align:center}
+dialog::backdrop{background:rgba(0,0,0,.75)}
+dialog p{color:var(--muted);margin:10px 0 22px}
+.big{width:56px;height:56px;margin:0 auto 18px;background:linear-gradient(var(--grass) 35%,var(--dirt) 35%);animation:hop 1.2s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-10px)}}
+@media(prefers-reduced-motion:reduce){.big{animation:none}html{scroll-behavior:auto}}
+[hidden]{display:none!important}
+input{width:100%;padding:11px;background:var(--bg);color:var(--text);border:1px solid var(--line);font:inherit}
+#auth-form{display:flex;flex-direction:column;gap:10px;margin-top:6px}
+#auth-form p{color:#ff8b7f;margin:0}
+.link{background:none;border:0;color:var(--muted);text-decoration:underline;cursor:pointer;font:inherit}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.row input{flex:1;min-width:180px;width:auto}
+pre{background:#05080a;padding:14px;margin-top:14px;height:260px;overflow:auto;white-space:pre-wrap;font-size:.8rem}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+  <a class="logo" href="#" style="color:var(--text)"><span class="cube"></span>CraftNest</a>
+  <ul><li><a href="#features">Features</a></li><li><a href="#plans">Plans</a></li><li><a href="#faq">FAQ</a></li></ul>
+  <button class="btn" id="account-btn">Log in</button>
+</nav></div></header>
+
+<main>
+<div class="hero wrap">
+  <h1>Your own <span>Minecraft</span> server</h1>
+  <p>Java server hosting for you and your friends.</p>
+  <button class="btn" data-create>Create server</button>
+</div>
+<div class="ground"></div>
+
+<section id="dashboard" class="wrap" hidden>
+  <h2>My server</h2>
+  <div class="card">
+    <p id="status">No server yet.</p>
+    <div class="row">
+      <button class="btn" data-create>Create server</button>
+      <button class="btn" data-action="start">Start</button>
+      <button class="btn" data-action="stop">Stop</button>
+    </div>
+    <pre id="console" aria-label="Server console"></pre>
+    <form id="command-form" class="row"><input id="command" placeholder="Command, for example: say hello" maxlength="200" aria-label="Command"><button class="btn">Send</button></form>
+  </div>
+</section>
+
+<section id="features" class="wrap">
+  <h2>Features</h2>
+  <div class="grid">
+    <div class="card"><h3>Java Edition</h3><p>Run a Paper or vanilla server.</p></div>
+    <div class="card"><h3>Live console</h3><p>Read the log and send commands.</p></div>
+    <div class="card"><h3>Simple panel</h3><p>Create, start and stop in your browser.</p></div>
+  </div>
+</section>
+
+<section id="plans" class="wrap">
+  <h2>Planned plans</h2>
+  <div class="grid">
+    <div class="card plan"><h3>Dirt</h3><div class="ram">2 GB</div><ul><li>Small group of friends</li><li>Vanilla or light plugins</li><li>Price: coming soon</li></ul><button class="btn" data-create="Dirt">Create server</button></div>
+    <div class="card plan"><h3>Iron</h3><div class="ram">4 GB</div><ul><li>Bigger community</li><li>Plugins</li><li>Price: coming soon</li></ul><button class="btn" data-create="Iron">Create server</button></div>
+    <div class="card plan"><h3>Diamond</h3><div class="ram">8 GB</div><ul><li>Large worlds</li><li>Heavy plugins</li><li>Price: coming soon</li></ul><button class="btn" data-create="Diamond">Create server</button></div>
+  </div>
+</section>
+
+<section id="faq" class="wrap">
+  <h2>FAQ</h2>
+  <details><summary>Can I create a server now?</summary><p>If the Create server button says coming soon, not yet.</p></details>
+  <details><summary>What will it cost?</summary><p>Prices are not decided yet.</p></details>
+  <details><summary>Which versions will work?</summary><p>Java Edition. The version depends on the server software we install.</p></details>
+</section>
+</main>
+
+<footer><div class="wrap">&copy; <span id="year"></span> CraftNest. Not an official Minecraft product. Not approved by or associated with Mojang or Microsoft.</div></footer>
+
+<dialog id="auth" aria-labelledby="auth-title">
+  <h2 id="auth-title">Log in</h2>
+  <form id="auth-form">
+    <input name="username" placeholder="Username" autocomplete="username" required minlength="3" maxlength="20" aria-label="Username">
+    <input name="password" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" required minlength="8" maxlength="100" aria-label="Password">
+    <input name="invite" placeholder="Invite code" hidden aria-label="Invite code">
+    <p id="auth-error" role="alert"></p>
+    <button class="btn">Continue</button>
+  </form>
+  <p><button type="button" class="link" id="auth-switch">No account? Register</button></p>
+  <button type="button" class="link" id="auth-close">Close</button>
+</dialog>
+
+<dialog id="soon" aria-labelledby="soon-title">
+  <div class="big"></div>
+  <h2 id="soon-title">Coming soon!</h2>
+  <p id="soon-text"></p>
+  <form method="dialog"><button class="btn">OK</button></form>
+</dialog>
+
+<script src="app.js"></script>
+
+</body>
+</html>

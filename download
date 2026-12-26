@@ -1,0 +1,4 @@
+.env
+data/
+jar/*.jar
+node_modules/
